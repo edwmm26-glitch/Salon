@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vale Regalo | ECI Ileapaindegia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <img src="assets/images/logo.jpeg" class="logo">
+    <h1>Vale Regalo</h1>
+    <p>Un gesto de cuidado, belleza y exclusividad</p>
+    <a href="#compra" class="btn-primary">Comprar ahora</a>
+  </div>
+</header>
+
+<section class="steps">
+  <h2>Cómo funciona</h2>
+  <div class="step-grid">
+    <div class="step">Elige el valor</div>
+    <div class="step">Consulta el pago</div>
+    <div class="step">Paga y sube el comprobante</div>
+    <div class="step">Úsalo en el salón</div>
+  </div>
+</section>
+
+<section class="form-section" id="compra">
+  <h2>Comprar Vale Regalo</h2>
+
+  <form id="valeForm">
+
+    <div id="step1">
+      <input type="text" name="nome" placeholder="Nombre completo">
+      <small class="erro"></small>
+
+      <input type="tel" name="whatsapp" id="whatsapp" placeholder="Teléfono (España)">
+      <small class="erro"></small>
+
+      <input type="email" name="email" placeholder="Correo electrónico">
+      <small class="erro"></small>
+
+     
+
+      <input
+        type="text"
+        id="valorLibre"
+        placeholder="Introduce el valor (€)"
+        inputmode="numeric"
+          />
+      <small class="erro"></small>
+
+
+      <input type="hidden" id="valorFinal" name="valor">
+
+
+      <button type="button" id="btnContinuar">
+        Continuar al pago
+      </button>
+    </div>
+
+    <div id="step2" style="display:none">
+      <div class="pix-box">
+        <h3>Transferencia manual (IBAN + Concepto) ✅</h3>
+
+        <div class="qr-wrapper">
+          <div id="qrcode"></div>
+        </div>
+
+        <p><strong>Valor:</strong> € <span id="valorEscolhido"></span></p>
+
+        <p class="pix-key">ES12 1234 5678 9012 3456 7890</p>
+        <p class="pix-rec">Beneficiario: ECI Ileapaindegia</p>
+        <p class="pix-rec">Concepto: <strong>VALE REGALO</strong></p>
+
+        <button type="button" class="copy-btn" onclick="copiarPix()">
+          Copiar datos
+        </button>
+      </div>
+
+      <label>Subir comprobante de pago</label>
+      <input type="file" id="comprovante" accept="image/*,application/pdf">
+
+      <button type="submit">Enviar comprobante</button>
+    </div>
+
+  </form>
+</section>
+
+<footer>
+  <p>© ECI Ileapaindegia — Todos los derechos reservados</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<div id="loadingOverlay" class="overlay loading">
+  <div class="loader-box">
+    <div class="spinner"></div>
+    <p>Registrando tu compra…</p>
+    <small>Por favor espera</small>
+  </div>
+</div>
+
+<div id="successOverlay" class="overlay loading">
+  <div class="success-box">
+    <div class="check">✓</div>
+    <h3>Compra registrada</h3>
+    <p>Recibimos tu comprobante.<br>Te contactaremos pronto.</p>
+    <button onclick="fecharSucesso()">Aceptar</button>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
